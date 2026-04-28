@@ -1,0 +1,5 @@
+# CODEOWNERS
+# Every PR automatically requests review from the repo owner.
+# GitHub enforces this when branch protection requires CODEOWNER review.
+
+* @92kha

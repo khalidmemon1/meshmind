@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for placeholder secrets
+        run: |
+          if grep -rE "(api_key|secret|password)\s*=\s*['\"][^'\"]{8,}" --include="*.py" --include="*.js" --include="*.ts" .; then
+            echo "Possible hardcoded secret found"; exit 1
+          fi
+      - name: Confirm PR has linked issue
+        run: echo "Manual review required — see CONTRIBUTING.md"

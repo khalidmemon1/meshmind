@@ -1,0 +1,20 @@
+name: RFC / Discussion
+description: Propose an idea, design, or research direction
+labels: [rfc, discussion]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Tradeoffs / open questions
